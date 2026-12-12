@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guillermo Pérez Germán</title>
+<meta name="claude:search" content="Portfolio website of a Chief Creative Officer working in US Hispanic, Latin American and Caribbean advertising. Visitors browse campaign case studies with image galleries, results and links to case videos, read a short bio and find contact details. Bold white and red design with black gallery bands, like an award-show case board or agency site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f3f3f3);--soft:light-dark(#555,#b5b5b5);--red:#e3262e;--redt:light-dark(#d81f27,#ff4a50);--line:light-dark(#e6e6e6,#2a2a2a);--night:#0b0b0b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:500;font-family:'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);max-width:none}
+nav b{font:500 18px 'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--redt)}
+nav .cta{background:var(--red);color:#fff;padding:10px 16px;border-radius:999px}
+nav .cta:hover{color:#fff;background:#c41a22}
+@media(max-width:640px){nav .hide{display:none}}
+
+/* hero */
+.hero{background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(86vh,760px)}
+.hero .pic{background:#000 url(img/portrait.jpg) 18% 40%/cover no-repeat;min-height:340px}
+.hero .txt{padding:clamp(32px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero h1{font-size:clamp(42px,6.4vw,84px);font-weight:500;letter-spacing:-.01em}
+.hero .role{font:500 clamp(18px,2vw,24px) 'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif;color:var(--red)}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#cfcfcf;max-width:34em;margin:0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;border:1px solid var(--red);background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border-color:#fff}
+.btn:hover{background:#c41a22;border-color:#c41a22}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .pic{min-height:56vw;background-position:30% 35%}}
+
+/* results */
+.stats{background:var(--red);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.stats div b{display:block;font:500 clamp(40px,5.4vw,72px)/1 'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif;letter-spacing:-.01em}
+.stats div span{display:block;margin-top:10px;font-size:15px;line-height:1.45}
+.stats div small{display:block;margin-top:6px;opacity:.8;font-size:13px}
+@media(max-width:820px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* index */
+.idx h2,.about h2{font-size:clamp(34px,4.4vw,52px);color:var(--redt);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{text-decoration:none;display:block}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%;background:#000;transition:transform .3s}
+.card:hover img{transform:scale(1.02)}
+.card h3{font-size:20px;margin-top:12px}
+.card p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.card:hover h3{color:var(--redt)}
+
+/* case */
+.case .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:start}
+.case .kick{font-weight:500;font-size:14px;color:var(--soft);margin-bottom:14px}
+.case h2{font-size:clamp(34px,4.6vw,56px);color:var(--redt);font-weight:500;letter-spacing:-.01em}
+.case .res{margin-top:28px;border-top:3px solid var(--red);padding-top:14px}
+.case .res b{display:block;font:500 clamp(36px,4vw,52px)/1 'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif}
+.case .res span{font-size:15px;color:var(--soft)}
+.case .body p{margin:0 0 14px;max-width:62ch}
+.case .body .line{font:500 clamp(20px,2.2vw,26px)/1.25 'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif;margin:22px 0 0;white-space:pre-line}
+.case .role{font-size:14px;color:var(--soft);border-left:3px solid var(--red);padding-left:12px;margin-top:20px}
+.vids{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.vids a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:500;font-size:14px}
+.vids a::before{content:"";border-left:10px solid var(--red);border-block:6px solid transparent}
+.vids a:hover{border-color:var(--red);color:var(--redt)}
+@media(max-width:820px){.case .intro{grid-template-columns:1fr}}
+
+.gal{background:var(--night);padding-block:clamp(20px,3vw,40px);position:relative}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:max(5vw,16px);scrollbar-width:thin;scrollbar-color:#444 transparent}
+.strip button{flex:0 0 auto;width:min(78vw,860px);padding:0;border:0;background:#000;cursor:zoom-in;scroll-snap-align:center}
+.strip.one button{width:min(100%,1100px);margin-inline:auto}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.gal .ctl{display:flex;justify-content:flex-end;gap:10px;padding:14px max(5vw,16px) 0}
+.gal .ctl button{width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.gal .ctl button:hover{background:var(--red);border-color:var(--red)}
+
+.alt{background:light-dark(#f4f4f4,#1a1a1a)}
+
+/* clients + about */
+.clients{display:flex;flex-wrap:wrap;gap:10px 28px;font:500 clamp(18px,2vw,24px) 'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif;color:var(--soft)}
+.about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+.about .body p{margin:0 0 14px;max-width:66ch}
+@media(max-width:820px){.about .cols{grid-template-columns:1fr}}
+
+footer{background:var(--red);color:#fff}
+footer h2{font-size:clamp(38px,6vw,76px);font-weight:500;letter-spacing:-.01em;margin-bottom:28px}
+footer .ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer .ct span{display:block;font-size:14px;opacity:.85}
+footer .ct a{font:500 clamp(17px,1.7vw,21px) 'Avenir Next',Avenir,'Nunito Sans','Helvetica Neue',sans-serif;text-decoration:none;overflow-wrap:anywhere}
+footer .ct a:hover{text-decoration:underline}
+footer small{display:block;margin-top:44px;opacity:.8;font-size:13px}
+@media(max-width:820px){footer .ct{grid-template-columns:1fr}}
+
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog img{max-width:96vw;max-height:88vh;object-fit:contain}
+dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:#000;color:#fff;font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Guillermo Pérez Germán</b>
+  <a href="#work" class="hide">Work</a>
+  <a href="#about" class="hide">About</a>
+  <a href="#contact" class="cta">Contact</a>
+</div></nav>
+
+<header class="hero">
+  <div class="pic" role="img" aria-label="Portrait of Guillermo Pérez Germán"></div>
+  <div class="txt">
+    <h1>Guillermo Pérez Germán</h1>
+    <div class="role">Chief Creative Officer</div>
+    <p>25 years building strategy, stories and campaigns that move US Hispanic, Latin American and Caribbean audiences. Former creative director at McCann, DDB, BBDO and 20/20 Worldwide Partners, today leading creative at Cognate Hispanic.</p>
+    <div class="acts"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </div>
+</header>
+
+<section class="stats band" aria-label="Results">
+  <div class="wrap">
+    <div><b>+28%</b><span>Total student enrollment in one year for UAGM in Puerto Rico</span></div>
+    <div><b>#1</b><span>The top global case for the world’s biggest beverage company, AB InBev</span></div>
+    <div><b>1,500+</b><span>Home loans approved for Banreservas in an $800M diaspora sales drive</span></div>
+    <div><b>40+</b><span>International awards, including Cannes Lions, Ad Age, FIAP and Andy</span></div>
+  </div>
+</section>
+
+<section class="idx band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<main id="cases"></main>
+
+<section class="band alt" aria-label="Brands">
+  <div class="wrap">
+    <div class="kick" style="font-weight:500;color:var(--soft);margin-bottom:16px">Brands I have worked with</div>
+    <div class="clients" id="clients"></div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap cols">
+    <h2>About</h2>
+    <div class="body">
+      <p>Over 25 years of experience, beginning as a creative director. Led creative direction at McCann, DDB, Pagés BBDO and GPD. Founder of 20/20 Worldwide Partners, acquired by Publicis Groupe in 2017.</p>
+      <p>Managed brands including AB InBev, Coca-Cola, Banreservas, PepsiCo, Verizon, Nestlé, Unilever, Scotiabank, Mazda, Industrias San Miguel and Corona. Led regional and global campaign projects for Mastercard, Coca-Cola, Corona, Motorola, Brahma and Bacardi-Martini, and developed marketing and communication strategies for top global cases at AB InBev and Mazda.</p>
+      <p>Recipient of more than 40 international awards, including recognition from Ad Age, FIAP, Caribe, Andy and Cannes Lions. Since 2001, consultant to Quala Dominicana, developing communication strategies and products including Doña Gallina, Ricompleto and Vive100.</p>
+      <p>Since 2022, Chief Creative Officer at Cognate Hispanic (formerly Digo Hispanic Media), developing proprietary digital media products, communication strategies, customer experience design and production processes while expanding operations into New York City, Buenos Aires, Mexico City and Madrid. The company was named one of the 10 most innovative companies in the United States by Ad Age and Forbes.</p>
+      <p>Strategies and integrations across B2B, B2C and integrated marketing, built on AI-powered workflows, for organizations including the US Army, NFL, General Motors, BMW, Fox, Warner Bros., Hyundai, the Clinton Foundation, AGM University, UAGM, Global Health and MCS. In 2025 and 2026, developing Winlocal.biz, a digital marketing platform that brings SEO, reputation management, geolocation, social media and AI agents into one place.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Let's talk.</h2>
+    <div class="ct">
+      <div><span>Work email</span><a href="mailto:guillermo.p@cognatehispanic.com">guillermo.p@cognatehispanic.com</a></div>
+      <div><span>Personal email</span><a href="mailto:guillermoperezgerman@gmail.com">guillermoperezgerman@gmail.com</a></div>
+      <div><span>Phone and WhatsApp</span><a href="https://wa.me/18295189237">+1 829 518 9237</a></div>
+    </div>
+    <small>© Guillermo Pérez Germán. Campaign work shown for portfolio purposes; brands and marks belong to their owners.</small>
+  </div>
+</footer>
+
+<dialog id="lb"><button id="lbx" aria-label="Close">✕</button><img id="lbi" alt=""></dialog>
+
+<script>
+{
+const yt=id=>'https://www.youtube.com/watch?v='+id, dr=id=>'https://drive.google.com/file/d/'+id+'/view';
+const C=[
+{id:'agm-us',client:'AGM University',where:'United States',title:'We speak your language',
+ res:['Greatness','the true language of a new generation of Latino students'],
+ p:['Over half of all Latinos and minorities in the US stop halfway up the higher-education ladder. A historied Hispanic university was making its start in the US.',
+    'I developed a strategy and narrative for a path where US Latinos are motivated to improve their lives through higher education, in an environment that knows who they are and speaks their true language: greatness. The campaign ran in Spanglish and English.'],
+ img:[6,7,8,9,10],v:[['Case video',dr('1VY2RM3yqE-8_y55Tk2h1YvdZAQ_JxCUA')],['Spot 1',dr('1I2dl2IzI4RVEfYlwqV-Csedz1xSua81C')],['Spot 2',dr('11PuCHifAGZj-mrpkg42GKisnzzGbJDel')],['Spot 3',dr('1PBmZLjU36EqOjuujk-9oAJ1oexgTmuJS')]]},
+{id:'uagm',client:'UAGM',where:'Puerto Rico',title:'Mi Alma: now, in the motherland',
+ res:['+28%','total student enrollment that year'],
+ p:['After the success of its US branch, the university’s home campus in Puerto Rico found a renewed purpose. I led an in-depth analysis and interviews with prospective students, reading social sentiment and the cultural landscape, to build a connection strategy for a younger generation of Puerto Ricans.',
+    'All campaign talent came from the student body. We designed templates with them and asked the community what lives in their souls (alma): aspirations, tensions, fears and dreams became the copy base for over 800 ads and career-specific videos and posts. The campaign’s original music became the official anthem for university sports teams and campus celebrations.'],
+ img:[16,17,18,19,20,21],v:[['Case study',yt('H-yVSBftlqg')],['Mi Alma Matters',yt('fsRjgG3kW4Q')],['English spot',yt('VhmDCYZT2YA')]]},
+{id:'mets',client:'New York Mets',where:'New York',title:'Vamos Mets!',
+ res:['Sold out','Citi Field’s first 3 months of 2025, for the first time in history, overwhelmingly by Latino fans'],
+ p:['New York is the most multicultural city in the world, with the most professional teams. One of those, sadly, is the Yankees.',
+    'The Mets wanted to connect with the most dominant force in baseball fandom: Latinos, especially Dominicans and Puerto Ricans, who didn’t see themselves as Mets fans. The team already had star players from those communities. It just didn’t have the message.'],
+ line:'When you got faith, you can’t lose.\n“Nueva Yol” never sleeps.',
+ role:'Three-person in-house production: creative direction, producer and asset manager, editor and motion graphics.',
+ img:[26,27],v:[['Watch the spot',dr('1wiY7g8Do5PM2KSw4EeQOMDUZcIAxqGsO')]]},
+{id:'banreservas',client:'Banreservas',where:'Dominican Republic and US diaspora',title:'A home back home',
+ res:['1,500+','loans approved in NY, NJ and MA for an $800M property sales drive'],
+ p:['For the Banreservas real estate fair aimed at Dominicans in the US, I developed the creative, the enrollment website and online ads for every stage of the funnel, with AI-powered optimization, dynamic creative and formatting.',
+    'An AI-powered workflow ran awareness, retargeting and traffic ads. When data showed more interest in mountain and interior property than beachfront, the creative adjusted on the fly, across static, HTML5, video and social assets.'],
+ img:[63,64],v:[['Watch the video',dr('1MNWKe9C9XUeaUpjeDEgr2ZufbSpffvTK')]]},
+{id:'creatures',client:'AB InBev · The One',where:'Dominican Republic and Brazil',title:'Creatures of the night',
+ res:['3','nocturnal tribes turned into communities'],
+ p:['Created for The One Beer and later implemented by Skol Beats in Brazil, the campaign reconnected beer with nightlife for upscale urban millennials in the mid-2010s.',
+    '“Creature Tags” invited three distinct consumer groups to identify with their nocturnal animal, turning those affinities into communities for direct efforts, events and messaging. Glow-in-the-dark, UV-activated labels made the bottle a blank canvas for the night’s mysteries.'],
+ img:[72,73,74,75,76,77,78,79],v:[]},
+{id:'fender',client:'Fender',where:'United States',title:'Proactive thinking for new opportunities',
+ res:['Next','generation of icons: women and Hispanic players'],
+ p:['From the Rolling Stones to Hendrix, Clapton to Pink Floyd, Television to John Mayer, legends have made Fender a cultural powerhouse for 70 years. But where will the next generation of icons come from?',
+    'Data confirmed that the brand’s future lies with younger audiences, specifically women and Hispanic segments: emerging talent looking for a connection with a premium brand that had yet to speak to them.'],
+ line:'I want fans. Not OnlyFans.\nMore teles. Less telenovelas.\nA Fender won’t just make you play different. You become different.',
+ img:[23],v:[['Watch the film',dr('1qiAN510Oh1GHICEkfOUSIKF9pJeV2FxI')]]},
+{id:'shifting',client:'Shifting Latinos',where:'US voters of Puerto Rican descent',title:'A Boricua narrative to shift voters',
+ res:['5M+','US citizens of Puerto Rican descent reached'],
+ p:['Puerto Rico is not a state: its people are US citizens who can’t vote for president from home. Through a network of premium publishers and creative, we reached over 5 million voters of Puerto Rican descent on the mainland.',
+    'A simple but powerful narrative, built on social and current sentiment in their homeland, transformed vote intention.'],
+ img:[29],v:[['Case study',yt('wQVArcbZ3cM')]]},
+{id:'airline',client:'Sunrise Airways',where:'Caribbean, US and Canada',title:'One Caribbean',
+ res:['2 people','all awareness, route and performance creative for 2 years'],
+ p:['A repositioning concept to broaden the brand from a Haiti and Dominican Republic domestic line to routes across the Caribbean, New Jersey, New York, Florida and Canada.',
+    'Airline work demands efficiency, speed of response and adaptability, delivering on performance and conversion as well as awareness. AI-enabled production made it possible with a team of two.'],
+ img:[65,66,67,68,69,70,71],v:[]},
+{id:'unilever',client:'Unilever · César Iglesias and more',where:'Caribbean',title:'Sigue brillando',
+ res:['5 weeks','from strategy to full production, for under $60K'],
+ p:['For the Caribbean’s top-selling detergent (37% market share), a basic shoot with three talents was combined with live motion, stock footage and generative AI into one seamless audio-visual experience. Brands this big must be careful: audiences reject AI imagery in many categories.',
+    'Also for the Caribbean storm season, “Dengue is more dangerous” used universal symbols of fear bowing down to the mosquito as the real threat, an AI-enabled campaign with a three-day turnaround from brief. For Procare, a regional launch across the Caribbean, Central America and LATAM covered strategy, messaging and creative for digital, offline and point of sale.'],
+ img:[86,87,85,88],v:[['Sigue brillando',yt('JUXzcKgyRRU')],['César Iglesias',dr('12cOpmv_-02AIuByJtneh6clZotTTsGqd')],['Procare',dr('10MhmIevXcbOhJA6YbZ1wcoln-ebQ-cPd')]]},
+{id:'kola',client:'Kola Real · ISM',where:'Peru and Dominican Republic',title:'Kolabora',
+ res:['Leader','bigger than Coca-Cola and Pepsi combined'],
+ p:['I developed the evolution strategy that took Kola Real from a budget brand on the fringes of mainstream society to a market leader. The first step was “Kolabora”: the K turned from a cheap knock-off of “cola” into slang for camaraderie and positivity, in an integrated campaign about everyday people collaborating for a better, happier society.',
+    'Christmas campaigns celebrated unbroken bonds between families now living in different countries. “We all deserve a real Christmas” worked with nonprofits to give 1,500 orphaned children in the DR their first proper Christmas dinner. Consumers donated toys, the kids’ videos drew massive support, and some children were adopted by families.'],
+ img:[91,92,93,94,95],v:[['Christmas film',yt('WqrzraOaJAU')],['A real Christmas',yt('2t8XHQg_-F8')]]},
+{id:'nestle',client:'Nestlé',where:'LATAM and Spain',title:'La Escuelita',
+ res:['1,500','pieces in 3 months, with a team of 4'],
+ p:['A brand experience and education center that welcomes 250 children a day and promotes nutrition, sustainability and civic values.',
+    'The work covered the architectural footprint, the full experience steps and script, character creation, video and graphic design, and production.'],
+ img:[89,90],v:[]},
+{id:'medicare',client:'LoneStar Health',where:'Oklahoma and Texas',title:'Somos big',
+ res:['2×','efficiency toward a record AEP season'],
+ p:['A Midwestern Medicare provider expanding from Oklahoma to Texas needed to connect with a broader community. I developed the launch strategy: sharp planning and segmentation to craft the right message and tone in English and Spanish, plus a tiered social content strategy on wellness, caregiver support, special needs and community guidance.',
+    'I chose and interviewed all campaign talent and directed their films with an interrotron, for the authenticity and drama so often missing from testimonial video.'],
+ img:[55,56,57,58,59,60,61],v:[['Texas · English',yt('UP_QDjHQAPA')],['Texas · Spanish',yt('MVSRileCYg4')],['Oklahoma · English',yt('doRgWdCQE8I')]]},
+{id:'oasis',client:'Oasis Live ’25',where:'Argentina',title:'The loudest family reunion ever',
+ res:['120 dB','a multi-generational message'],
+ p:['Argentina is a premier global destination for major music events, and international artists consistently recognize the unmatched passion of its audiences.',
+    'For the reunion tour, the campaign captured that sentiment through copy and imagery of the Gallagher brothers, in a multi-generational message across DOOH, display and social.'],
+ img:[48,49,50],v:[]},
+{id:'ctpublic',client:'CT Public',where:'Connecticut',title:'Public media goes Hispanic',
+ res:['Bilingual','refreshed design system, portraiture and messaging'],
+ p:['A welcome campaign celebrating community integration, diversity and the debut of Spanish-language programming.',
+    'It evolves the established, prestigious CT Public brand through a refreshed design system, portraiture and bilingual messaging.'],
+ img:[44,45,46],v:[]},
+{id:'strangebrew',client:'Firestone Walker · Strange Brew',where:'California',title:'It is different out here',
+ res:['1996','a decade before the craft beer boom'],
+ p:['What started as a passion project for a group of dreamers and amateur brewers became one of the most distinctive, innovative and eccentric breweries in the world.',
+    'My work captured their rule-breaking spirit and constant stream of unique concoctions. Copy and key visuals centered on the subscription model, crafting an ongoing narrative of what it means to brew in California.'],
+ img:[36,37,38,39,40,41,42],v:[]},
+{id:'diana',client:'Diana',where:'Central America to the US',title:'Music is the answer',
+ res:['3 people','almost no budget, AI-leveraged in-house production'],
+ p:['A traditional Central American brand making its way in the US. Step one: change its style DNA.',
+    'Music at the center of the message gave the brand a new heartbeat to connect with younger US Hispanic consumers, the ones who make brands cool today.'],
+ img:[34],v:[['Watch the film',dr('1NKWax8rdX424AXLrdT6tDR4NjpWocoHZ')]]},
+{id:'audio',client:'Luxury audio',where:'Worldwide',title:'Just expecting great sound is so pedestrian',
+ res:['Global','boutique store openings as brand experiences'],
+ p:['The ultimate electronics lifestyle brand speaks through sophistication in design and message to a niche consumer with exceptional expectations in the luxury segment.',
+    'Each boutique opening is a brand experience event that arrives at select locations worldwide.'],
+ img:[31,32],v:[]},
+{id:'winlocal',client:'Winlocal',where:'United States',title:'Be seen. Get chosen. Get results.',
+ res:['5 people','built the product and brand, AI throughout'],
+ p:['A five-person team developed this product and brand, leveraging AI for development, coding, agents and a UX that integrates reporting, dashboards and interactions, as well as all content production for the website and online channels.',
+    'My role: defining the brand narrative, communication style and language that make these services relevant to small business owners, plus interface design and messaging.'],
+ img:[51,52,53],v:[['Brand film',yt('snCd6baHoDk')],['Explainer',yt('IHXNrFFWfH4')]]},
+{id:'more',client:'AB InBev · Brahma · Aurora',where:'LATAM and Caribbean',title:'More films',
+ res:['Films','for Brahma, The One and Aurora'],
+ p:['Brahma campaigns for Argentina, Brazil and the Caribbean; The One Beer’s winning social impact proposal in the Dominican Republic; and the Aurora launch for the DR and the Dominican diaspora in the US, with strategy, messaging, copy, design and full production in-house.'],
+ img:[82,83],v:[['Brahma · Argentina',dr('1z5vTvRYAQopc3VoE2Otxz5V8X8ahKhAm')],['Brahma · Brazil',dr('1ABetU2LG3fsQpffkOKQp-DxjEGNLwCjI')],['The One · social impact',dr('1UWG9R9UlC8Fc8jCGqT2r3mH_H5T31-xO')],['Aurora launch',dr('1Hm9NsGR6wUpHtHTiu9BtvkwlxMcPjTAp')]]}
+];
+const src=n=>'img/s'+String(n).padStart(2,'0')+'.jpg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('grid').innerHTML=C.map(c=>`<a class="card" href="#${c.id}"><img loading="lazy" src="${src(c.img[0])}" alt=""><h3>${esc(c.client)}</h3><p>${esc(c.title)}</p></a>`).join('');
+document.getElementById('cases').innerHTML=C.map((c,i)=>`
+<section class="case" id="${c.id}">
+ <div class="band ${i%2?'alt':''}"><div class="wrap intro">
+  <div><div class="kick">${esc(c.client)} · ${esc(c.where)}</div><h2>${esc(c.title)}</h2>
+   <div class="res"><b>${esc(c.res[0])}</b><span>${esc(c.res[1])}</span></div></div>
+  <div class="body">${c.p.map(t=>`<p>${esc(t)}</p>`).join('')}
+   ${c.line?`<p class="line">${esc(c.line)}</p>`:''}
+   ${c.role?`<div class="role">${esc(c.role)}</div>`:''}
+   ${c.v.length?`<div class="vids">${c.v.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join('')}</div>`:''}
+  </div></div></div>
+ <div class="gal">
+  <div class="strip ${c.img.length==1?'one':''}">${c.img.map(n=>`<button type="button" data-src="${src(n)}" aria-label="Enlarge image"><img loading="lazy" src="${src(n)}" alt="${esc(c.client)} campaign work"></button>`).join('')}</div>
+  ${c.img.length>1?`<div class="ctl"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div>`:''}
+ </div>
+</section>`).join('');
+document.getElementById('clients').innerHTML=['AB InBev','Coca-Cola','PepsiCo','Unilever','Nestlé','Mastercard','Verizon','Mazda','Corona','Brahma','Bacardi-Martini','Motorola','Scotiabank','Banreservas','Fender','New York Mets','NFL','US Army','General Motors','BMW','Warner Bros.','Hyundai','Fox'].map(b=>`<span>${esc(b)}</span>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.getElementById('lbx').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+document.getElementById('cases').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.src){lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;try{lb.showModal()}catch(_){}}
+ else if(b.dataset.d){const s=b.closest('.gal').querySelector('.strip');s.scrollBy({left:+b.dataset.d*s.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+});
+document.addEventListener('keydown',e=>{
+ if(lb.open||!/Arrow(Left|Right)/.test(e.key))return;
+ const s=document.activeElement?.closest?.('.gal')?.querySelector('.strip');if(!s)return;
+ s.scrollBy({left:(e.key==='ArrowRight'?1:-1)*s.clientWidth*.8});
+});
+}
+</script>
+</body>
+</html>
