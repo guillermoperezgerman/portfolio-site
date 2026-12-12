@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guillermo Pérez Germán</title>
-<meta name="claude:search" content="Portfolio website of a Chief Creative Officer working in US Hispanic, Latin American and Caribbean advertising. Visitors browse campaign case studies with image galleries, results and links to case videos, read a short bio and find contact details. Bold white and red design with black gallery bands, like an award-show case board or agency site.">
+<meta name="claude:search" content="Portfolio website of a Chief Creative Officer working in US Hispanic, Latin American and Caribbean advertising. Visitors switch between English and Spanish, browse campaign case studies with image galleries, results and links to case videos, read a short bio and find contact details. Bold white and red design with black gallery bands, like an award-show case board or agency site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -31,6 +31,11 @@ nav a:hover{color:var(--redt)}
 nav .cta{background:var(--red);color:#fff;padding:10px 16px;border-radius:999px}
 nav .cta:hover{color:#fff;background:#c41a22}
 @media(max-width:640px){nav .hide{display:none}}
+.lang{display:flex;align-items:center;gap:2px;font-size:13px;letter-spacing:.08em;color:var(--soft)}
+.lang button{appearance:none;background:none;border:0;padding:8px 4px;font:inherit;font-weight:500;color:inherit;cursor:pointer;border-bottom:1px solid transparent}
+.lang button:hover{color:var(--redt)}
+.lang button[aria-pressed=true]{color:var(--redt);border-bottom-color:var(--red)}
+.lang span{opacity:.5}
 
 /* hero */
 .hero{background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(86vh,760px)}
@@ -114,72 +119,73 @@ dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
 <body>
 <nav><div class="wrap">
   <b>Guillermo Pérez Germán</b>
-  <a href="#work" class="hide">Work</a>
-  <a href="#about" class="hide">About</a>
-  <a href="#contact" class="cta">Contact</a>
+  <a href="#work" class="hide" data-i="nWork">Work</a>
+  <a href="#about" class="hide" data-i="nAbout">About</a>
+  <div class="lang" role="group" aria-label="Language" data-i-aria="lang"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button></div>
+  <a href="#contact" class="cta" data-i="nContact">Contact</a>
 </div></nav>
 
 <header class="hero">
-  <div class="pic" role="img" aria-label="Portrait of Guillermo Pérez Germán"></div>
+  <div class="pic" role="img" aria-label="Portrait of Guillermo Pérez Germán" data-i-aria="portrait"></div>
   <div class="txt">
     <h1>Guillermo Pérez Germán</h1>
     <div class="role">Chief Creative Officer</div>
-    <p>25 years building strategy, stories and campaigns that move US Hispanic, Latin American and Caribbean audiences. Former creative director at McCann, DDB, BBDO and 20/20 Worldwide Partners, today leading creative at Cognate Hispanic.</p>
-    <div class="acts"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <p data-i="heroP">25 years building strategy, stories and campaigns that move US Hispanic, Latin American and Caribbean audiences. Former creative director at McCann, DDB, BBDO and 20/20 Worldwide Partners, today leading creative at Cognate Hispanic.</p>
+    <div class="acts"><a class="btn" href="#work" data-i="seeWork">See the work</a><a class="btn ghost" href="#contact" data-i="touch">Get in touch</a></div>
   </div>
 </header>
 
-<section class="stats band" aria-label="Results">
+<section class="stats band" aria-label="Results" data-i-aria="results">
   <div class="wrap">
-    <div><b>+28%</b><span>Total student enrollment in one year for UAGM in Puerto Rico</span></div>
-    <div><b>#1</b><span>The top global case for the world’s biggest beverage company, AB InBev</span></div>
-    <div><b>1,500+</b><span>Home loans approved for Banreservas in an $800M diaspora sales drive</span></div>
-    <div><b>40+</b><span>International awards, including Cannes Lions, Ad Age, FIAP and Andy</span></div>
+    <div><b>+28%</b><span data-i="s1">Total student enrollment in one year for UAGM in Puerto Rico</span></div>
+    <div><b>#1</b><span data-i="s2">The top global case for the world’s biggest beverage company, AB InBev</span></div>
+    <div><b>1,500+</b><span data-i="s3">Home loans approved for Banreservas in an $800M diaspora sales drive</span></div>
+    <div><b>40+</b><span data-i="s4">International awards, including Cannes Lions, Ad Age, FIAP and Andy</span></div>
   </div>
 </section>
 
 <section class="idx band" id="work">
   <div class="wrap">
-    <h2>Selected work</h2>
+    <h2 data-i="selWork">Selected work</h2>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <main id="cases"></main>
 
-<section class="band alt" aria-label="Brands">
+<section class="band alt" aria-label="Brands" data-i-aria="brands">
   <div class="wrap">
-    <div class="kick" style="font-weight:500;color:var(--soft);margin-bottom:16px">Brands I have worked with</div>
+    <div class="kick" style="font-weight:500;color:var(--soft);margin-bottom:16px" data-i="brandsK">Brands I have worked with</div>
     <div class="clients" id="clients"></div>
   </div>
 </section>
 
 <section class="about band" id="about">
   <div class="wrap cols">
-    <h2>About</h2>
+    <h2 data-i="nAbout">About</h2>
     <div class="body">
-      <p>Over 25 years of experience, beginning as a creative director. Led creative direction at McCann, DDB, BBDO and GPD. Founder of 20/20 Worldwide Partners, acquired by Publicis Groupe in 2017.</p>
-      <p>Managed brands including AB InBev, Coca-Cola, Banreservas, PepsiCo, Verizon, Nestlé, Unilever, Scotiabank, Mazda, Industrias San Miguel and Corona. Led regional and global campaign projects for Mastercard, Coca-Cola, Corona, Motorola, Brahma and Bacardi-Martini, and developed marketing and communication strategies for top global cases at AB InBev and Mazda.</p>
-      <p>Recipient of more than 40 international awards, including recognition from Ad Age, FIAP, Caribe, Andy and Cannes Lions. Since 2001, consultant to Quala Dominicana, developing communication strategies and products including Doña Gallina, Ricompleto and Vive100.</p>
-      <p>Since 2022, Chief Creative Officer at Cognate Hispanic (formerly Digo Hispanic Media), developing proprietary digital media products, communication strategies, customer experience design and production processes while expanding operations into New York City, Buenos Aires, Mexico City and Madrid. The company was named one of the 10 most innovative companies in the United States by Ad Age and Forbes.</p>
-      <p>Strategies and integrations across B2B, B2C and integrated marketing, built on AI-powered workflows, for organizations including the US Army, NFL, General Motors, BMW, Fox, Warner Bros., Hyundai, the Clinton Foundation, AGM University, UAGM, Global Health and MCS. In 2025 and 2026, developing Winlocal.biz, a digital marketing platform that brings SEO, reputation management, geolocation, social media and AI agents into one place.</p>
+      <p data-i="a1">Over 25 years of experience, beginning as a creative director. Led creative direction at McCann, DDB, BBDO and GPD. Founder of 20/20 Worldwide Partners, acquired by Publicis Groupe in 2017.</p>
+      <p data-i="a2">Managed brands including AB InBev, Coca-Cola, Banreservas, PepsiCo, Verizon, Nestlé, Unilever, Scotiabank, Mazda, Industrias San Miguel and Corona. Led regional and global campaign projects for Mastercard, Coca-Cola, Corona, Motorola, Brahma and Bacardi-Martini, and developed marketing and communication strategies for top global cases at AB InBev and Mazda.</p>
+      <p data-i="a3">Recipient of more than 40 international awards, including recognition from Ad Age, FIAP, Caribe, Andy and Cannes Lions. Since 2001, consultant to Quala Dominicana, developing communication strategies and products including Doña Gallina, Ricompleto and Vive100.</p>
+      <p data-i="a4">Since 2022, Chief Creative Officer at Cognate Hispanic (formerly Digo Hispanic Media), developing proprietary digital media products, communication strategies, customer experience design and production processes while expanding operations into New York City, Buenos Aires, Mexico City and Madrid. The company was named one of the 10 most innovative companies in the United States by Ad Age and Forbes.</p>
+      <p data-i="a5">Strategies and integrations across B2B, B2C and integrated marketing, built on AI-powered workflows, for organizations including the US Army, NFL, General Motors, BMW, Fox, Warner Bros., Hyundai, the Clinton Foundation, AGM University, UAGM, Global Health and MCS. In 2025 and 2026, developing Winlocal.biz, a digital marketing platform that brings SEO, reputation management, geolocation, social media and AI agents into one place.</p>
     </div>
   </div>
 </section>
 
 <footer class="band" id="contact">
   <div class="wrap">
-    <h2>Let's talk.</h2>
+    <h2 data-i="talk">Let's talk.</h2>
     <div class="ct">
-      <div><span>Work email</span><a href="mailto:guillermo.p@cognatehispanic.com">guillermo.p@cognatehispanic.com</a></div>
-      <div><span>Personal email</span><a href="mailto:guillermoperezgerman@gmail.com">guillermoperezgerman@gmail.com</a></div>
-      <div><span>Phone and WhatsApp</span><a href="https://wa.me/18295189237">+1 829 518 9237</a></div>
+      <div><span data-i="wEmail">Work email</span><a href="mailto:guillermo.p@cognatehispanic.com">guillermo.p@cognatehispanic.com</a></div>
+      <div><span data-i="pEmail">Personal email</span><a href="mailto:guillermoperezgerman@gmail.com">guillermoperezgerman@gmail.com</a></div>
+      <div><span data-i="phone">Phone and WhatsApp</span><a href="https://wa.me/18295189237">+1 829 518 9237</a></div>
     </div>
-    <small>© Guillermo Pérez Germán. Campaign work shown for portfolio purposes; brands and marks belong to their owners.</small>
+    <small data-i="copy">© Guillermo Pérez Germán. Campaign work shown for portfolio purposes; brands and marks belong to their owners.</small>
   </div>
 </footer>
 
-<dialog id="lb"><button id="lbx" aria-label="Close">✕</button><img id="lbi" alt=""></dialog>
+<dialog id="lb"><button id="lbx" aria-label="Close" data-i-aria="close">✕</button><img id="lbi" alt=""></dialog>
 
 <script>
 {
@@ -281,10 +287,122 @@ const C=[
  p:['Brahma campaigns for Argentina, Brazil and the Caribbean; The One Beer’s winning social impact proposal in the Dominican Republic; and the Aurora launch for the DR and the Dominican diaspora in the US, with strategy, messaging, copy, design and full production in-house.'],
  img:[82,83],v:[['Brahma · Argentina',dr('1z5vTvRYAQopc3VoE2Otxz5V8X8ahKhAm')],['Brahma Light',dr('1ABetU2LG3fsQpffkOKQp-DxjEGNLwCjI')],['The One · social impact',dr('1UWG9R9UlC8Fc8jCGqT2r3mH_H5T31-xO')],['Aurora launch',dr('1Hm9NsGR6wUpHtHTiu9BtvkwlxMcPjTAp')]]}
 ];
+const ES={
+'agm-us':{where:'Estados Unidos',title:'Hablamos tu idioma',
+ res:['Grandeza','el verdadero idioma de una nueva generación de estudiantes latinos'],
+ p:['Más de la mitad de los latinos y de las minorías en EE. UU. se queda a mitad de camino en la educación superior. Una universidad hispana con historia daba sus primeros pasos en Estados Unidos.',
+    'Desarrollé una estrategia y una narrativa para un camino en el que los latinos en EE. UU. se motivan a mejorar su vida a través de la educación superior, en un entorno que sabe quiénes son y habla su verdadero idioma: la grandeza. La campaña se hizo en spanglish y en inglés.'],
+ v:['Video del caso','Spot 1','Spot 2','Spot 3']},
+'uagm':{title:'Mi Alma: ahora, en casa',
+ res:['+28%','en la matrícula total de estudiantes ese año'],
+ p:['Tras el éxito de su sede en EE. UU., el campus principal de la universidad en Puerto Rico encontró un propósito renovado. Lideré un análisis profundo y entrevistas con futuros estudiantes, leyendo el sentir social y el panorama cultural, para construir una estrategia de conexión con una nueva generación de puertorriqueños.',
+    'Todo el talento de la campaña salió del propio estudiantado. Diseñamos las plantillas con ellos y le preguntamos a la comunidad qué vive en su alma: aspiraciones, tensiones, miedos y sueños que se convirtieron en la base del copy de más de 800 anuncios, videos y posts por carrera. La música original de la campaña se convirtió en el himno oficial de los equipos deportivos y de las celebraciones del campus.'],
+ v:['Caso de estudio','Mi Alma Matters','Spot en inglés']},
+'mets':{where:'Nueva York',
+ res:['Agotado','Citi Field en los primeros 3 meses de 2025, por primera vez en su historia, con una mayoría abrumadora de fanáticos latinos'],
+ p:['Nueva York es la ciudad más multicultural del mundo y la que tiene más equipos profesionales. Uno de ellos, lamentablemente, son los Yankees.',
+    'Los Mets querían conectar con la fuerza más dominante de la afición al béisbol: los latinos, en especial dominicanos y puertorriqueños, que no se veían como fanáticos de los Mets. El equipo ya tenía estrellas de esas comunidades. Lo que le faltaba era el mensaje.'],
+ role:'Producción in-house de tres personas: dirección creativa, producción y gestión de assets, edición y motion graphics.',
+ v:['Ver el spot']},
+'banreservas':{where:'República Dominicana y la diáspora en EE. UU.',title:'Una casa en tu tierra',
+ res:['1,500+','préstamos aprobados en NY, NJ y MA, en una feria inmobiliaria de US$800 millones'],
+ p:['Para la feria inmobiliaria de Banreservas dirigida a los dominicanos en EE. UU., desarrollé la creatividad, el sitio web de inscripción y los anuncios digitales para cada etapa del funnel, con optimización por IA, creatividad dinámica y formatos adaptables.',
+    'Un flujo de trabajo con IA gestionó los anuncios de awareness, retargeting y tráfico. Cuando los datos mostraron más interés en propiedades de montaña y del interior que en las de playa, la creatividad se ajustó sobre la marcha en piezas estáticas, HTML5, video y redes sociales.'],
+ v:['Ver el video']},
+'creatures':{where:'República Dominicana y Brasil',
+ res:['3','tribus nocturnas convertidas en comunidades'],
+ p:['Creada para The One Beer y luego implementada por Skol Beats en Brasil, la campaña volvió a conectar la cerveza con la vida nocturna de los millennials urbanos de nivel alto a mediados de la década de 2010.',
+    'Los “Creature Tags” invitaron a tres grupos de consumidores a identificarse con su animal nocturno, y convirtieron esas afinidades en comunidades para acciones directas, eventos y mensajes. Etiquetas que brillan en la oscuridad y se activan con luz UV hicieron de la botella un lienzo en blanco para los misterios de la noche.']},
+'fender':{where:'Estados Unidos',title:'La cultura abre oportunidades',
+ res:['Nueva','generación de íconos: mujeres y músicos hispanos'],
+ p:['De los Rolling Stones a Hendrix, de Clapton a Pink Floyd, de Television a John Mayer, las leyendas han hecho de Fender una potencia cultural durante 70 años. Pero ¿de dónde saldrá la próxima generación de íconos?',
+    'Los datos confirmaron que el futuro de la marca está en las audiencias más jóvenes, en particular en las mujeres y en los segmentos hispanos: talento emergente que busca conectar con una marca premium que todavía no les había hablado.'],
+ v:['Ver el film']},
+'shifting':{where:'Votantes de origen puertorriqueño en EE. UU.',title:'Una narrativa boricua para mover votos',
+ res:['5M+','ciudadanos estadounidenses de origen puertorriqueño alcanzados'],
+ p:['Puerto Rico no es un estado: su gente tiene ciudadanía estadounidense, pero no puede votar por el presidente desde la isla. A través de una red de medios premium y de la creatividad, llegamos a más de 5 millones de votantes de origen puertorriqueño en el continente.',
+    'Una narrativa simple pero poderosa, construida sobre el sentir social y la actualidad de su tierra, transformó la intención de voto.'],
+ v:['Caso de estudio']},
+'airline':{where:'Caribe, EE. UU. y Canadá',
+ res:['2 personas','toda la creatividad de awareness, rutas y performance durante 2 años'],
+ p:['Un concepto de reposicionamiento para ampliar la marca: de una línea doméstica entre Haití y República Dominicana a rutas por el Caribe, Nueva Jersey, Nueva York, Florida y Canadá.',
+    'El trabajo para aerolíneas exige eficiencia, rapidez de respuesta y capacidad de adaptación, con resultados en performance y conversión tanto como en awareness. La producción con IA lo hizo posible con un equipo de dos.']},
+'unilever':{client:'Unilever · César Iglesias y más',where:'Caribe',
+ res:['5 semanas','de la estrategia a la producción completa, por menos de US$60 mil'],
+ p:['Para el detergente más vendido del Caribe (37% de participación de mercado), un rodaje sencillo con tres talentos se combinó con live motion, material de archivo e IA generativa en una sola experiencia audiovisual, sin costuras. Las marcas de este tamaño deben tener cuidado: en muchas categorías, el público rechaza las imágenes hechas con IA.',
+    'También para la temporada de tormentas en el Caribe, “Dengue is more dangerous” usó símbolos universales del miedo rindiéndose ante el mosquito, la verdadera amenaza: una campaña hecha con IA y entregada tres días después del brief. Para Procare, un lanzamiento regional en el Caribe, Centroamérica y Latinoamérica abarcó estrategia, mensajes y creatividad para digital, offline y punto de venta.']},
+'kola':{where:'Perú y República Dominicana',
+ res:['Líder','más grande que Coca-Cola y Pepsi juntas'],
+ p:['Desarrollé la estrategia de evolución que llevó a Kola Real de ser una marca económica, al margen del mainstream, a convertirse en líder del mercado. El primer paso fue “Kolabora”: la K dejó de ser la imitación barata de “cola” para volverse una expresión de camaradería y optimismo, en una campaña integrada sobre gente común que colabora por una sociedad mejor y más feliz.',
+    'Las campañas navideñas celebraron los lazos inquebrantables entre familias que hoy viven en distintos países. “We all deserve a real Christmas” se alió con organizaciones sin fines de lucro para darles a 1,500 niños huérfanos de República Dominicana su primera cena de Navidad de verdad. Los consumidores donaron juguetes, los videos de los niños despertaron un apoyo masivo y algunos de ellos fueron adoptados.'],
+ v:['Film de Navidad','A real Christmas']},
+'nestle':{where:'Latinoamérica y España',
+ res:['1,500','piezas en 3 meses, con un equipo de 4'],
+ p:['Un centro de experiencia de marca y educación que recibe a 250 niños al día y promueve la nutrición, la sostenibilidad y los valores cívicos.',
+    'El trabajo abarcó la huella arquitectónica, el recorrido y el guion completos de la experiencia, la creación de personajes, el diseño gráfico y de video, y la producción.']},
+'medicare':{where:'Oklahoma y Texas',
+ res:['2×','más eficiencia rumbo a una temporada AEP récord'],
+ p:['Un proveedor de Medicare del Medio Oeste, en expansión de Oklahoma a Texas, necesitaba conectar con una comunidad más amplia. Desarrollé la estrategia de lanzamiento: planificación y segmentación precisas para dar con el mensaje y el tono correctos en inglés y en español, además de una estrategia de contenido social por niveles sobre bienestar, apoyo a cuidadores, necesidades especiales y orientación comunitaria.',
+    'Elegí y entrevisté a todo el talento de la campaña y dirigí sus films con un interrotron, en busca de la autenticidad y el drama que tantas veces le faltan al video testimonial.'],
+ v:['Texas · Inglés','Texas · Español','Oklahoma · Inglés']},
+'oasis':{
+ res:['120 dB','un mensaje multigeneracional'],
+ p:['Argentina es uno de los grandes destinos del mundo para los eventos musicales, y los artistas internacionales reconocen una y otra vez la pasión inigualable de su público.',
+    'Para la gira del reencuentro, la campaña capturó ese sentimiento con copy e imágenes de los hermanos Gallagher, en un mensaje multigeneracional para DOOH, display y redes sociales.']},
+'ctpublic':{title:'Medios públicos, ahora en clave hispana',
+ res:['Bilingüe','sistema de diseño renovado, retratos y mensajes'],
+ p:['Una campaña de bienvenida que celebra la integración comunitaria, la diversidad y el estreno de la programación en español.',
+    'Hace evolucionar una marca consolidada y prestigiosa como CT Public con un sistema de diseño renovado, retratos y mensajes bilingües.']},
+'strangebrew':{
+ res:['1996','una década antes del boom de la cerveza artesanal'],
+ p:['Lo que empezó como el proyecto de pasión de un grupo de soñadores y cerveceros aficionados se convirtió en una de las cervecerías más singulares, innovadoras y excéntricas del mundo.',
+    'Mi trabajo capturó su espíritu transgresor y su flujo constante de creaciones únicas. El copy y los key visuals giraron en torno al modelo de suscripción, construyendo una narrativa continua de lo que significa hacer cerveza en California.']},
+'diana':{where:'De Centroamérica a EE. UU.',
+ res:['3 personas','casi sin presupuesto, con producción in-house potenciada por IA'],
+ p:['Una marca tradicional centroamericana abriéndose camino en EE. UU. Primer paso: cambiar el ADN de su estilo.',
+    'Poner la música en el centro del mensaje le dio a la marca un nuevo latido para conectar con los consumidores hispanos más jóvenes de EE. UU., los que hoy hacen que una marca sea cool.'],
+ v:['Ver el film']},
+'audio':{client:'Audio de lujo',where:'Global',
+ res:['Global','aperturas de boutiques convertidas en experiencias de marca'],
+ p:['La marca de estilo de vida por excelencia en electrónica le habla con sofisticación, en diseño y en mensaje, a un consumidor de nicho con expectativas excepcionales dentro del segmento de lujo.',
+    'Cada apertura de boutique es un evento de experiencia de marca que llega a ubicaciones selectas en todo el mundo.']},
+'winlocal':{where:'Estados Unidos',
+ res:['5 personas','construyeron el producto y la marca, con IA en todo el proceso'],
+ p:['Un equipo de cinco personas desarrolló este producto y su marca, aprovechando la IA para el desarrollo, la programación, los agentes y una UX que integra reportes, dashboards e interacciones, además de toda la producción de contenido para el sitio web y los canales digitales.',
+    'Mi rol: definir la narrativa de marca, el estilo de comunicación y el lenguaje que hacen relevantes estos servicios para los dueños de pequeños negocios, además del diseño de interfaz y los mensajes.'],
+ v:['Film de marca','Video explicativo']},
+'more':{where:'Latinoamérica y el Caribe',title:'Más films',
+ res:['Films','para Brahma, The One y Aurora'],
+ p:['Campañas de Brahma para Argentina, Brasil y el Caribe; la propuesta ganadora de impacto social de The One Beer en República Dominicana; y el lanzamiento de Aurora para RD y la diáspora dominicana en EE. UU., con estrategia, mensajes, copy, diseño y producción completa in-house.'],
+ v:['Brahma · Argentina','Brahma Light','The One · impacto social','Lanzamiento de Aurora']}
+};
+const UI={en:{enlarge:'Enlarge image',prev:'Previous',next:'Next',alt:c=>c+' campaign work'},es:{
+ nWork:'Trabajo',nAbout:'Perfil',nContact:'Contacto',lang:'Idioma',portrait:'Retrato de Guillermo Pérez Germán',
+ heroP:'25 años creando estrategias, historias y campañas que mueven a las audiencias hispanas de EE. UU., Latinoamérica y el Caribe. Exdirector creativo de McCann, DDB, BBDO y 20/20 Worldwide Partners, hoy al frente de la creatividad de Cognate Hispanic.',
+ seeWork:'Ver el trabajo',touch:'Escríbeme',results:'Resultados',
+ s1:'de crecimiento en la matrícula total de UAGM en Puerto Rico, en un solo año',
+ s2:'El caso global número uno de AB InBev, la compañía de bebidas más grande del mundo',
+ s3:'préstamos hipotecarios aprobados para Banreservas, en una campaña de ventas de US$800 millones para la diáspora',
+ s4:'premios internacionales, entre ellos Cannes Lions, Ad Age, FIAP y Andy',
+ selWork:'Trabajo destacado',brands:'Marcas',brandsK:'Marcas con las que he trabajado',
+ a1:'Más de 25 años de trayectoria, desde sus inicios como director creativo. Dirigió la creatividad de McCann, DDB, BBDO y GPD, y fundó 20/20 Worldwide Partners, agencia adquirida por Publicis Groupe en 2017.',
+ a2:'Ha manejado marcas como AB InBev, Coca-Cola, Banreservas, PepsiCo, Verizon, Nestlé, Unilever, Scotiabank, Mazda, Industrias San Miguel y Corona. Lideró proyectos de campañas regionales y globales para Mastercard, Coca-Cola, Corona, Motorola, Brahma y Bacardi-Martini, y desarrolló estrategias de marketing y comunicación para casos globales destacados de AB InBev y Mazda.',
+ a3:'Ha recibido más de 40 premios internacionales, con reconocimientos de Ad Age, FIAP, Caribe, Andy y Cannes Lions. Desde 2001 es consultor de Quala Dominicana, donde desarrolla estrategias de comunicación y productos como Doña Gallina, Ricompleto y Vive100.',
+ a4:'Desde 2022 es Chief Creative Officer de Cognate Hispanic (antes Digo Hispanic Media), donde desarrolla productos propios de medios digitales, estrategias de comunicación, diseño de experiencia del cliente y procesos de producción, mientras expande las operaciones a Nueva York, Buenos Aires, Ciudad de México y Madrid. Ad Age y Forbes reconocieron a la compañía como una de las 10 empresas más innovadoras de Estados Unidos.',
+ a5:'Ha desarrollado estrategias e integraciones B2B, B2C y de marketing integrado, basadas en flujos de trabajo con inteligencia artificial, para organizaciones como el US Army, la NFL, General Motors, BMW, Fox, Warner Bros., Hyundai, la Clinton Foundation, AGM University, UAGM, Global Health y MCS. En 2025 y 2026 desarrolla Winlocal.biz, una plataforma de marketing digital que reúne SEO, gestión de reputación, geolocalización, redes sociales y agentes de IA en un solo lugar.',
+ talk:'Hablemos.',wEmail:'Correo de trabajo',pEmail:'Correo personal',phone:'Teléfono y WhatsApp',
+ copy:'© Guillermo Pérez Germán. Trabajo de campañas mostrado con fines de portafolio; las marcas pertenecen a sus respectivos dueños.',
+ close:'Cerrar',enlarge:'Ampliar imagen',prev:'Anterior',next:'Siguiente',alt:c=>'Campaña de '+c}};
+
 const src=n=>'img/s'+String(n).padStart(2,'0')+'.jpg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('grid').innerHTML=C.map(c=>`<a class="card" href="#${c.id}"><img loading="lazy" src="${src(c.img[0])}" alt=""><h3>${esc(c.client)}</h3><p>${esc(c.title)}</p></a>`).join('');
-document.getElementById('cases').innerHTML=C.map((c,i)=>`
+let L='en';
+const tr=c=>L==='es'&&ES[c.id]?{...c,...ES[c.id],v:c.v.map((v,i)=>[(ES[c.id].v||[])[i]||v[0],v[1]])}:c;
+const T=k=>(L==='es'?UI.es:UI.en)[k];
+function render(){
+const D=C.map(tr);
+document.getElementById('grid').innerHTML=D.map(c=>`<a class="card" href="#${c.id}"><img loading="lazy" src="${src(c.img[0])}" alt=""><h3>${esc(c.client)}</h3><p>${esc(c.title)}</p></a>`).join('');
+document.getElementById('cases').innerHTML=D.map((c,i)=>`
 <section class="case" id="${c.id}">
  <div class="band ${i%2?'alt':''}"><div class="wrap intro">
   <div><div class="kick">${esc(c.client)} · ${esc(c.where)}</div><h2>${esc(c.title)}</h2>
@@ -295,11 +413,30 @@ document.getElementById('cases').innerHTML=C.map((c,i)=>`
    ${c.v.length?`<div class="vids">${c.v.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join('')}</div>`:''}
   </div></div></div>
  <div class="gal">
-  <div class="strip ${c.img.length==1?'one':''}">${c.img.map(n=>`<button type="button" data-src="${src(n)}" aria-label="Enlarge image"><img loading="lazy" src="${src(n)}" alt="${esc(c.client)} campaign work"></button>`).join('')}</div>
-  ${c.img.length>1?`<div class="ctl"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div>`:''}
+  <div class="strip ${c.img.length==1?'one':''}">${c.img.map(n=>`<button type="button" data-src="${src(n)}" aria-label="${T('enlarge')}"><img loading="lazy" src="${src(n)}" alt="${esc(T('alt')(c.client))}"></button>`).join('')}</div>
+  ${c.img.length>1?`<div class="ctl"><button type="button" data-d="-1" aria-label="${T('prev')}">←</button><button type="button" data-d="1" aria-label="${T('next')}">→</button></div>`:''}
  </div>
 </section>`).join('');
 document.getElementById('clients').innerHTML=['AB InBev','Coca-Cola','PepsiCo','Unilever','Nestlé','Mastercard','Verizon','Mazda','Corona','Brahma','Bacardi-Martini','Motorola','Scotiabank','Banreservas','Fender','New York Mets','NFL','US Army','General Motors','BMW','Warner Bros.','Hyundai','Fox'].map(b=>`<span>${esc(b)}</span>`).join('');
+}
+document.querySelectorAll('[data-i]').forEach(e=>UI.en[e.dataset.i]=e.textContent);
+document.querySelectorAll('[data-i-aria]').forEach(e=>UI.en[e.dataset.iAria]=e.getAttribute('aria-label'));
+function setLang(l,save){
+ L=l==='es'?'es':'en';
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
+ document.querySelectorAll('[data-i-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.iAria)));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ render();
+ if(save){try{localStorage.setItem('lang',L)}catch(_){}
+  try{const u=new URL(location.href);L==='es'?u.searchParams.set('lang','es'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(_){}}
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.lang!==L)setLang(b.dataset.lang,true)});
+let saved=null;try{saved=localStorage.getItem('lang')}catch(_){}
+const q=new URLSearchParams(location.search).get('lang');
+setLang(q||saved||((navigator.languages||[navigator.language||'en'])[0].toLowerCase().startsWith('es')?'es':'en'));
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
 document.getElementById('lbx').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
